@@ -1,0 +1,44 @@
+<div class="container mt-5" *ngIf="currentDealer; else noDealer">
+  <!-- Dealer Name -->
+  <h2 class="text-center mb-4">{{ currentDealer.name }}</h2>
+
+  <!-- Dealer Image -->
+  <div class="text-center mb-4">
+    <img 
+      [src]="currentDealer.image" 
+      alt="{{ currentDealer.name }}" 
+      class="img-fluid rounded shadow d-block w-100" 
+      style="max-height: 500px;"
+    >
+  </div>
+
+  <!-- Products Header -->
+  <h4 class="mb-3 text-secondary">Products Sold:</h4>
+
+  <!-- Product Cards -->
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let product of currentDealer.products">
+      <div class="card h-100 shadow-sm">
+        <img [src]="product.image" class="card-img-top" alt="{{ product.name }}">
+        <div class="card-body">
+          <h5 class="card-title text-center">{{ product.name }}</h5>
+          <p class="card-text">{{ product.description }}</p>
+          <p class="fw-bold text-success text-center">{{ product.price | currency:'INR' }}</p>
+        </div>
+
+        <div class="card-footer d-flex justify-content-between">
+          <button class="btn btn-danger btn-sm" (click)="deletenow(product.name)">delete</button>
+          <button class="btn btn-outline-success btn-sm">update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fallback if no dealer is found -->
+<ng-template #noDealer>
+  <div class="text-center mt-5">
+    <h4>No dealer information available</h4>
+    <button class="btn btn-primary mt-3" routerLink="/">Go Back</button>
+  </div>
+</ng-template>

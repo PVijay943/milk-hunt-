@@ -1,0 +1,33 @@
+<div *ngIf="subscribedList.length > 0; else noSubs">
+    <div class="sub-item">
+      <div class="row">
+        <div class="col-md-4 mt-5 " *ngFor="let item of subscribedList" >
+            <div class="card">
+                <div class="card-header">
+                    <img [src]="item.productImage" height="400" alt="" class="card-img-top">
+        
+                </div>
+                <div class="card-body">
+                     <h3 class="card-title text-center">{{item.productName}}</h3>
+                     
+                     <p>{{item.productDescription}}</p>
+                     <p class="text-center">price : {{item.productPrice }}</p>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button class="btn btn-outline-primary btn-sm" >UnSubscribe</button>
+                    <button class="btn btn-outline-success btn-sm">Add to Cart</button>
+        
+                </div>
+        
+    
+            </div>
+        </div>
+    
+    </div>
+    </div>
+  </div>
+  
+  <ng-template #noSubs>
+    <p>No subscriptions yet.</p>
+  </ng-template>
+  

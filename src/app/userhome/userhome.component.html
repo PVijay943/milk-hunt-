@@ -1,0 +1,28 @@
+<div id="dealerCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
+    <div class="carousel-inner">
+      <div 
+        class="carousel-item" 
+        *ngFor="let dealer of dealers; let i = index" 
+        [class.active]="i === 0"
+        (click)="goToDealerPage(dealer.id)"   
+        style="cursor:pointer"
+      >
+        <img [src]="dealer.image"height="500px" class="d-block w-100" alt="{{dealer.name}}">
+        <div class="carousel-caption d-none d-md-block">
+          <h5>{{dealer.name}}</h5>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Carousel controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#dealerCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#dealerCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+  <app-product></app-product>
+  
+  
+  

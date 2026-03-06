@@ -1,0 +1,86 @@
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm fixed-top">
+    <div class="container-fluid">
+      <!-- Sidebar Toggle Button -->
+      <button class="btn btn-outline-secondary me-3" (click)="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+  
+      <!-- Logo and Tagline -->
+      <a class="navbar-brand fw-bold text-success" href="#">
+        Milk Flow <span class="text-muted fs-6">| Fresh Milk</span>
+      </a>
+  
+      <!-- Search Bar -->
+      <form class="d-flex mx-auto w-50" [formGroup]="searchForm" (ngSubmit)="onsearch()" >
+        <input
+          class="form-control me-2"
+          type="search"
+          placeholder="Search for milk, dairy, etc..."
+           aria-label="Search"formControlName="search"
+        />
+        <button class="btn btn-outline-secondary" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+  
+      <!-- Right Icons -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+        <li class="nav-item me-3">
+          <a class="nav-link"routerLink="/dashboard/cart" ><i class="fas fa-shopping-cart"></i> Cart</a>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-outline-danger" (click)="signOut()">Sign Out</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Sidebar (Hidden by Default) -->
+  <div class="sidebar" [class.active]="sidebarOpen">
+    <ul class="list-unstyled p-3">
+      <li><a routerLink="/dashboard/home"><i class="fas fa-home me-2"></i> Home</a></li>
+      <li><a routerLink="/dashboard/product"><i class="fas fa-box me-2"></i> Products</a></li>
+      <li class="nav-item dropdown">
+        <a
+          class="nav-link dropdown-toggle"
+          href="#"
+          id="dealerDropdown"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+          <i class="fas fa-database me-2"></i> Dealer
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="dealerDropdown">
+          <li>
+            <a class="dropdown-item" [routerLink]="['/dashboard/dealer', 1]">
+              <i class="fas fa-cow me-2"></i> Sree Lakshmi Dairy
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" [routerLink]="['/dashboard/dealer', 2]">
+              <i class="fas fa-bottle-droplet me-2"></i> Krishna Farms
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" [routerLink]="['/dashboard/dealer', 3]">
+              <i class="fas fa-cheese me-2"></i> Gokul Dairy
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a routerLink="/dashboard/subscribe">
+          <i class="fas fa-file-invoice-dollar me-2"></i> My Subscriptions
+        </a>
+      </li>
+  
+      <li><a routerLink="/dashboard/home"><i class="fas fa-phone me-2"></i> Contact</a></li>
+    </ul>
+  </div>
+  
+  <!-- Overlay for Sidebar -->
+  <div class="overlay" [class.active]="sidebarOpen" (click)="toggleSidebar()"></div>
+  <router-outlet></router-outlet>
+  

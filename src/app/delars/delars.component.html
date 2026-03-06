@@ -1,0 +1,32 @@
+
+<div class="container" *ngIf="dealer">
+  <h2 class="text-center  mb-4">{{ dealer.name }}</h2>
+ <div class="text-center mb-4">
+    <img [src]="dealer.image" alt="{{ dealer.name }}" class="img-fluid rounded shadow d-block w-100" style="max-height: 500px;">
+  </div>
+  <h4 class="mb-3 text-secondary">Products Sold:</h4>
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let product of dealer.products">
+      <div class="card h-100 shadow-sm">
+        <img [src]="product.image" class="card-img-top" alt="{{ product.name }}">
+        <div class="card-body">
+          <h5 class="card-title text-center">{{ product.name }}</h5>
+          <p class="card-text">{{ product.description }}</p>
+          <p class="fw-bold text-success text-center">{{ product.price| currency:'INR' }}</p>
+        </div>
+
+        
+        <div class="card-footer d-flex justify-content-between">
+          <button class="btn btn-outline-primary btn-sm">Subscribe</button>
+          <button class="btn btn-outline-success btn-sm">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  
+
+  

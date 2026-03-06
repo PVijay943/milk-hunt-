@@ -1,0 +1,103 @@
+<div class="login-bg">
+  <nav class="navbar navbar-expand-md navbar-dark bg-transparent">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+  
+      <!-- ✅ Left-side logo -->
+      <a class="navbar-brand d-flex align-items-center ms-5">
+        <img src="/assets/images/login.png" 
+             alt="MilkFlow Logo" 
+             width="80" 
+             height="80" 
+             class="me-2 rounded-circle shadow-sm">
+      </a>
+  
+      <!-- ✅ Centered brand/title -->
+      <a class="navbar-brand fw-bold text-success fs-2 text-center mx-auto" >
+        Milk Flow <span class="text-muted fs-5">| Fresh Milk</span>
+      </a>
+  
+      <!-- ✅ Right-side buttons -->
+      <ul class="navbar-nav d-flex flex-row">
+        <li class="nav-item px-2">
+          <button
+            class="btn btn-outline-light"
+            data-bs-toggle="modal"
+            data-bs-target="#vij"
+          >
+            User Login
+          </button>
+        </li>
+        <li class="nav-item px-2">
+          <button
+            class="btn btn-outline-light"
+            data-bs-toggle="modal"
+            data-bs-target="#kum"
+          >
+            Seller Login
+          </button>
+        </li>
+      </ul>
+  
+    </div>
+  </nav>
+  
+  
+  <div class="modal fade" id="kum" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        
+        <form [formGroup]="loginForm" (ngSubmit)="checkadmin()">
+          <div class="modal-header">
+            <h1 class="justify-content-center">Seller Login</h1>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="uname" class="form-label fs-4">UserName</label>
+              <input type="text" id="uname" class="form-control" formControlName="adminusername">
+
+              <label for="pwd" class="form-label fs-4">Password</label>
+              <input type="password" id="pwd" class="form-control" formControlName="adminpassword">
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="reset" class="btn btn-danger">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="vij" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        
+        <form [formGroup]="loginForm" (ngSubmit)="checkuser()">
+          <div class="modal-header">
+            <h1>User Login</h1>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="adminuname" class="form-label fs-4">UserName</label>
+              <input type="text" id="adminuname" class="form-control" formControlName="username">
+
+              <label for="adminpwd" class="form-label fs-4">Password</label>
+              <input type="password" id="adminpwd" class="form-control" formControlName="password">
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="reset" class="btn btn-danger">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

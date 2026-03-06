@@ -1,0 +1,50 @@
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm fixed-top">
+    <div class="container-fluid">
+      <!-- Sidebar Toggle Button -->
+      <button class="btn btn-outline-secondary me-3" (click)="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+  
+      <!-- Logo on the Left -->
+      <a class="navbar-brand fw-bold text-success me-3" href="#">
+        Milk Flow <span class="text-muted fs-6">| Fresh Milk</span>
+      </a>
+  
+      <!-- Admin Dashboard title in the middle -->
+      <span class="mx-auto fw-bold text-dark">Admin Dashboard</span>
+  
+      <!-- Top Navbar Items on Right -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-3">
+        <li class="nav-item">
+          <a class="nav-link px-3 py-2 rounded" routerLink="/admindashboard/adminhome">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3 py-2 rounded" routerLink="/admin/manage-subscribers">Manage Subscribers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3 py-2 rounded" routerLink="/admindashboard/add">Add Product</a>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-outline-danger px-3 py-2" (click)="logout()">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Sidebar -->
+  <div class="sidebar" [class.active]="sidebarOpen">
+    <h6 class="p-3 border-bottom">Customers</h6>
+    <ul class="list-unstyled p-3">
+      <li *ngFor="let customer of customers">
+        <i class="fas fa-user me-2"></i>{{ customer }}
+      </li>
+    </ul>
+  </div>
+  
+  <!-- Overlay for Sidebar -->
+  <div class="overlay" [class.active]="sidebarOpen" (click)="toggleSidebar()"></div>
+  
+  <!-- Main Content -->
+  <router-outlet></router-outlet>
+  

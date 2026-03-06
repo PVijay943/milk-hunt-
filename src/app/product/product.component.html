@@ -1,0 +1,24 @@
+<div class="row">
+    <div class="col-md-4 mt-5 " *ngFor="let m of milk">
+        <div class="card">
+            <div class="card-header">
+                <img [src]="m.productImage" height="400" alt="" class="card-img-top">
+    
+            </div>
+            <div class="card-body">
+                 <h3 class="card-title text-center">{{m.productName}}</h3>
+                 
+                 <p>{{m.productDescription}}</p>
+                 <p class="text-center">price : {{m.productPrice }}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <button class="btn btn-outline-primary btn-sm" (click)="onSubscribe(m)">Subscribe</button>
+                <button class="btn btn-outline-success btn-sm" (click)="oncart(m)">Add to Cart</button>
+    
+            </div>
+    
+
+        </div>
+    </div>
+
+</div>
